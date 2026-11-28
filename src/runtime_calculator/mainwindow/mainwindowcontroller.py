@@ -7,6 +7,7 @@ from __future__ import annotations
 import logging, typing
 
 from . import eventdispatcher, wnd_main
+from .. import keychanger
 from ..utils import trim_info, match_info, marker_info, select_reels
 
 from resolvecommon import formatting
@@ -33,6 +34,10 @@ class TRTMainWindowController:
 		self._main_widget = main_widget
 		"""Main window widget"""
 
+		self._key_changer = keychanger.TRTKeyChanger()
+		self._key_changer.register_button(self._main_widget.tree_list_controls().button_add_latest(),   keychanger.TRTKeyChangerStates.ALT, "Get Latest")
+		self._key_changer.register_button(self._main_widget.tree_list_controls().button_add_selected(), keychanger.TRTKeyChangerStates.ALT, "Get Selected")
+		
 		self._event_dispatcher = eventdispatcher.TRTEventDispatcher(controller=self)
 
 		self._reel_info_list:list[trim_info.TRTTrimInfo] = []
@@ -43,7 +48,6 @@ class TRTMainWindowController:
 
 		# Setup main window controller
 		self.set_trim_options(trim_options)
-
 
 	def event_dispatcher(self) -> eventdispatcher.TRTEventDispatcher:
 		"""Return the event dispatcher"""
@@ -375,3 +379,10 @@ class TRTMainWindowController:
 		
 		self._main_widget.tree_results().clear()
 
+	def set_key_state(self, key_state:keychanger.TRTKeyChangerStates):
+		"""Set the current modifier key state"""
+
+		print("set_key_state=", key_state)
+
+		logging.getLogger(__name__).debug("Changing modifier key state to %s", key_state)
+		self._key_changer.set_state(key_state)

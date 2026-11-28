@@ -13,8 +13,14 @@ import logging, typing
 from . import tree_results, wnd_main
 from . import panel_treecontrols
 
+from ..keychanger import TRTKeyChangerStates
+
 if typing.TYPE_CHECKING:
 	from .mainwindowcontroller import TRTMainWindowController
+
+KEY_ALT        = 16777251
+KEY_DELETE     = 16777223
+KEY_BACKSPACE  = 16777219
 
 SECRET_MODIFIER = "AltModifier"
 """Which event modifier does the alternative stuff"""
@@ -31,6 +37,7 @@ class TRTEventDispatcher:
 
 		# TODO Think about this because... like... the IDs and such
 
+		win_handle.On[wnd_main.ID_WINDOW_MAIN].KeyPress               = self.on_key_pressed
 		win_handle.On[wnd_main.ID_WINDOW_MAIN].KeyRelease             = self.on_key_released
 
 		win_handle.On[panel_treecontrols.ID_BTN_ADD_LATEST].Clicked   = self.on_add_latest
@@ -72,16 +79,35 @@ class TRTEventDispatcher:
 
 		self._controller.add_selected_reels()
 
+	def on_key_pressed(self, event:dict):
+		"""Handle key press events"""
+
+		print("on_key_pressed")
+
+		if event["IsAutoRepeat"]:
+			return
+
+		if event["Key"] == KEY_ALT:
+			self._controller.set_key_state(TRTKeyChangerStates.ALT)
+			return
+
 	def on_key_released(self, event:dict):
 		"""Handle key release events"""
 
+		print("on_key_released")
+
 #		logging.getLogger(__name__).debug("Got key-up event.")
 
-		KEY_DELETE = [16777223, 16777219]
-		"""`Delete` and `Backspace` key IDs"""
+		if event["IsAutoRepeat"]:
+			return
 
+		if event["Key"] == KEY_ALT:
+			
+			self._controller.set_key_state(TRTKeyChangerStates.NORMAL)
+			return
+		
 		# Currently only for "Delete" key in Tree widget
-		if event["Key"] in KEY_DELETE and not event["IsAutoRepeat"] and event["sender"].FocusWidget().ID == tree_results.ID_TREE_VIEW:
+		if event["Key"] in (KEY_DELETE, KEY_BACKSPACE) and event["sender"].FocusWidget().ID == tree_results.ID_TREE_VIEW:
 
 			logging.getLogger(__name__).debug("Key up indicates remove tree item")
 			self._controller.remove_selected_trim_items()
