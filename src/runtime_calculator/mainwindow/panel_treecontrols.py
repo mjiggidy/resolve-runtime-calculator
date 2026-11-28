@@ -29,3 +29,18 @@ class TRTTreeControlsWidget(TRTAbstractWidget):
 			self._ui.HGap(),
 			self._btn_clear
 		])
+
+	def button_add_latest(self) -> object:
+		"""Add Latest button widget"""
+
+		return self._btn_add_latest
+
+	def button_add_selected(self) -> object:
+		"""Add Selected button widget"""
+
+		return self._btn_add_selected
+
+	def button_clear(self) -> object:
+		"""Clear button widget"""
+
+		return self._btn_clear
