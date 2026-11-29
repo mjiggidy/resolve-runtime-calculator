@@ -45,7 +45,11 @@ class TRTApplicationController:
 			"ID": wnd_main.ID_WINDOW_MAIN,
 			"WindowTitle": window_options.main_window_title,
 			"FixedSize": [360,500],
-			"Events": {"Close": True, "KeyRelease": True},
+			"Events": {
+				"Close":      True,
+				"KeyPress":   True,
+				"KeyRelease": True
+			},
 		}, [self._main_widget.layout()])
 
 		self._main_window.On[wnd_main.ID_WINDOW_MAIN].Close    = self._on_mainwindow_close
