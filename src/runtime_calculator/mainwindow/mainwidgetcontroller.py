@@ -6,7 +6,7 @@ from __future__ import annotations
 
 import logging, typing
 
-from . import eventdispatcher, wnd_main
+from . import eventdispatcher, mainwidget
 from .. import keychanger
 from ..utils import trim_info, match_info, marker_info, select_reels
 
@@ -21,7 +21,7 @@ class TRTMainWindowController:
 	def __init__(self,
 	    project_manager :dvrtypes.Resolve,
 	    fusion          :dvrtypes.Fusion,
-		main_widget     :wnd_main.TRTMainWidget,
+		main_widget     :mainwidget.TRTMainWidget,
 		/,
 		match_options   :match_info.TRTLatestMatchOptions,
 		trim_options    :trim_info.TRTTrimOptions,
@@ -37,6 +37,7 @@ class TRTMainWindowController:
 		self._key_changer = keychanger.TRTKeyChanger()
 		self._key_changer.register_button(self._main_widget.tree_list_controls().button_add_latest(),   keychanger.TRTKeyChangerStates.ALT, "Get Latest")
 		self._key_changer.register_button(self._main_widget.tree_list_controls().button_add_selected(), keychanger.TRTKeyChangerStates.ALT, "Get Selected")
+		self._key_changer.register_button(self._main_widget.tree_list_controls().button_clear(),        keychanger.TRTKeyChangerStates.ALT, "Remove")
 		
 		self._event_dispatcher = eventdispatcher.TRTEventDispatcher(controller=self)
 
@@ -93,7 +94,7 @@ class TRTMainWindowController:
 
 		return self._main_widget.trim_options_controller().trim_options()
 
-	def main_window_widget(self) -> wnd_main.TRTMainWidget:
+	def main_window_widget(self) -> mainwidget.TRTMainWidget:
 
 		return self._main_widget
 

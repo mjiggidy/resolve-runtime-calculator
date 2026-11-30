@@ -11,9 +11,25 @@ class TRTTreeControlsWidget(TRTAbstractWidget):
 
 		super().__init__(ui_manager)
 
-		self._btn_add_latest   = self._ui.Button({"Weight": 0, "Text": "Add Latest",       "ID": ID_BTN_ADD_LATEST})
-		self._btn_add_selected = self._ui.Button({"Weight": 0, "Text": "Add Selected",     "ID": ID_BTN_ADD_SELECTED})
-		self._btn_clear        = self._ui.Button({"Weight": 0, "Text": "Clear",            "ID": ID_BTN_CLEAR, "Enabled": False})
+		self._btn_add_latest = self._ui.Button({
+			"Weight": 0,
+			"Text": "Add Latest",
+			"ToolTip": "Add the \"latest\" items by filter to the existing list<hr/>Option + Click: Clear and add latest",
+			"ID": ID_BTN_ADD_LATEST,
+		})
+		self._btn_add_selected = self._ui.Button({
+			"Weight": 0,
+			"Text": "Add Selected",
+			"ToolTip": "Add the selected media pool items to the list<hr/>Option + Click: Clear and add selected",
+			"ID": ID_BTN_ADD_SELECTED,
+		})
+		self._btn_clear = self._ui.Button({
+			"Weight": 0,
+			"Text": "Clear",
+			"ToolTip": "Clear the current list<hr/>Option + Click: Remove selected list items",
+			"ID": ID_BTN_CLEAR,
+			"Enabled": False,
+		})
 
 	def set_enabled(self, is_enabled:bool, tree_is_populated:bool=True):
 

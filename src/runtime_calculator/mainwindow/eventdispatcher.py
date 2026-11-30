@@ -10,13 +10,13 @@ Is... is this the way...?  I don't know.  OVERTHINKING.
 from __future__ import annotations
 import logging, typing
 
-from . import tree_results, wnd_main
+from . import mainwidget, tree_results
 from . import panel_treecontrols
 
 from ..keychanger import TRTKeyChangerStates
 
 if typing.TYPE_CHECKING:
-	from .mainwindowcontroller import TRTMainWindowController
+	from .mainwidgetcontroller import TRTMainWindowController
 
 KEY_ALT        = 16777251
 KEY_DELETE     = 16777223
@@ -37,14 +37,14 @@ class TRTEventDispatcher:
 
 		# TODO Think about this because... like... the IDs and such
 
-		win_handle.On[wnd_main.ID_WINDOW_MAIN].KeyPress               = self.on_key_pressed
-		win_handle.On[wnd_main.ID_WINDOW_MAIN].KeyRelease             = self.on_key_released
+		win_handle.On[mainwidget.ID_WINDOW_MAIN].KeyPress               = self.on_key_pressed
+		win_handle.On[mainwidget.ID_WINDOW_MAIN].KeyRelease             = self.on_key_released
 
 		win_handle.On[panel_treecontrols.ID_BTN_ADD_LATEST].Clicked   = self.on_add_latest
 		win_handle.On[panel_treecontrols.ID_BTN_ADD_SELECTED].Clicked = self.on_add_selected
 		win_handle.On[panel_treecontrols.ID_BTN_CLEAR].Clicked        = self.on_clear
 
-		win_handle.On[wnd_main.ID_BTN_EXPORT].Clicked                 = self.on_export_clicked
+		win_handle.On[mainwidget.ID_BTN_EXPORT].Clicked                 = self.on_export_clicked
 
 		win_handle.On[tree_results.ID_TREE_VIEW].ItemActivated        = self.on_tree_item_activated
 

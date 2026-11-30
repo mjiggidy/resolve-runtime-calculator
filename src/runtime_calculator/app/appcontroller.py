@@ -1,7 +1,7 @@
 from __future__ import annotations
 import logging, typing
 
-from ..mainwindow import wnd_main, mainwindowcontroller
+from ..mainwindow import mainwidget, mainwidgetcontroller
 from ..settingseditor import TRTSettingsWindow, TRTSettingsController
 from ..utils import trim_info, marker_info, match_info, window_info
 
@@ -26,13 +26,13 @@ class TRTApplicationController:
 
 		# Main Window
 
-		self._main_widget     = wnd_main.TRTMainWidget(
+		self._main_widget     = mainwidget.TRTMainWidget(
 			resolve.GetProjectManager(),
 			fusion.UIManager,
 			show_nag_link=window_options.show_nag_link
 		)
 
-		self._main_controller = mainwindowcontroller.TRTMainWindowController(
+		self._main_controller = mainwidgetcontroller.TRTMainWindowController(
 			resolve.GetProjectManager(),
 			fusion,
 			self._main_widget,
@@ -42,7 +42,7 @@ class TRTApplicationController:
 		)
 		
 		self._main_window = self._ui_dispatcher.AddWindow({
-			"ID": wnd_main.ID_WINDOW_MAIN,
+			"ID": mainwidget.ID_WINDOW_MAIN,
 			"WindowTitle": window_options.main_window_title,
 			"FixedSize": [360,500],
 			"Events": {
@@ -52,8 +52,8 @@ class TRTApplicationController:
 			},
 		}, [self._main_widget.layout()])
 
-		self._main_window.On[wnd_main.ID_WINDOW_MAIN].Close    = self._on_mainwindow_close
-		self._main_window.On[wnd_main.ID_BTN_SETTINGS].Clicked = self._on_settings_requested
+		self._main_window.On[mainwidget.ID_WINDOW_MAIN].Close    = self._on_mainwindow_close
+		self._main_window.On[mainwidget.ID_BTN_SETTINGS].Clicked = self._on_settings_requested
 
 		self._main_controller.register_window_handle(self._main_window)
 

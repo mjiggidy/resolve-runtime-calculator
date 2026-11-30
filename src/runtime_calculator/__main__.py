@@ -3,7 +3,7 @@ import logging, sys, typing
 
 from .app import appcontroller
 from .utils import logs, user_config
-from .mainwindow import wnd_main
+from .mainwindow import mainwidget
 
 from resolvecommon import userpaths
 
@@ -22,7 +22,7 @@ def main(bmd:object, resolve:dvrtypes.Resolve, fusion:dvrtypes.Fusion):
 	# If an instance is already running (window is registered with UIDispatcher), 
 	# just raise the existing window and get the heck outta there buddy.
 
-	if win:= fusion.UIManager.FindWindow(wnd_main.ID_WINDOW_MAIN):
+	if win:= fusion.UIManager.FindWindow(mainwidget.ID_WINDOW_MAIN):
 
 		win.Show()
 		win.Raise()
